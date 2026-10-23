@@ -177,6 +177,26 @@ class IndividualCallViewController: CallViewController, IndividualCallObserver {
         }
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+
+        // Receive hardware key commands.
+        becomeFirstResponder()
+    }
+
+    // MARK: - Key commands
+
+    override var canBecomeFirstResponder: Bool { true }
+
+    override var keyCommands: [UIKeyCommand]? {
+        (super.keyCommands ?? []) + CallMuteKeyCommands.make(action: #selector(didPressToggleMuteKey))
+    }
+
+    @objc
+    private func didPressToggleMuteKey() {
+        CallMuteKeyCommands.toggleMute()
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -919,6 +939,7 @@ class IndividualCallViewController: CallViewController, IndividualCallObserver {
 
         isCallMinimized = false
         showCallControlsIfHidden()
+        becomeFirstResponder()
 
         remoteMemberView.applyChangesToCallMemberViewAndVideoView(startWithVideoView: false) { aView in
             view.insertSubview(aView, aboveSubview: blurView)

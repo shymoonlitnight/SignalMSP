@@ -634,6 +634,22 @@ final class GroupCallViewController: CallViewController {
             // If we're not active yet, this will be handled by the `didBecomeActive` callback.
             resolveSafetyNumberMismatch()
         }
+
+        // Receive hardware key commands.
+        becomeFirstResponder()
+    }
+
+    // MARK: - Key commands
+
+    override var canBecomeFirstResponder: Bool { true }
+
+    override var keyCommands: [UIKeyCommand]? {
+        (super.keyCommands ?? []) + CallMuteKeyCommands.make(action: #selector(didPressToggleMuteKey))
+    }
+
+    @objc
+    private func didPressToggleMuteKey() {
+        CallMuteKeyCommands.toggleMute()
     }
 
     @objc
@@ -1367,6 +1383,7 @@ final class GroupCallViewController: CallViewController {
         isCallMinimized = false
 
         showCallControlsIfHidden()
+        becomeFirstResponder()
 
         animateReturnFromPip(pipSnapshot: pipSnapshot, pipFrame: pipWindow.frame, homeViewSnapshot: homeViewSnapshot)
     }
